@@ -1,0 +1,63 @@
+/* custom JS for Asiakas */
+(($) => {
+
+  var nav = $(".navbar");
+  $(window).scroll(function() {
+     var scroll = $(window).scrollTop();
+
+     if (scroll <= 50) {
+      nav.addClass('top');
+    } else {
+      nav.removeClass('top');
+    }
+  });
+  
+  $( document ).ready(function() {
+    ieFix();
+    // Init lightbox for Gutenberg gallery blocks
+    var galleries = $(this).find('.wp-block-gallery');
+    if (galleries != undefined && galleries.length > 0) {
+      var gallery_id = 1;
+      for (let i = 0; i < galleries.length; i++) {
+        var gallery_images = galleries[i].children;
+        for (let j = 0; j < gallery_images.length; j++) {
+          var caption = $(gallery_images[j]).find("figcaption");
+          var captionText = "";
+          if (caption.length > 0) {
+            captionText = caption[0].innerText;
+          }
+          var link = $(gallery_images[j]).find("a");
+          link.attr('data-toggle', 'lightbox');
+          link.attr('data-gallery', 'lightbox-gallery-'+gallery_id);
+          link.attr('data-caption', captionText);
+        }
+        gallery_id++;
+      }
+    }
+    // Init lightbox for Woocommerce galleries
+    var woogalleries = $(this).find('.woocommerce-product-gallery');
+    if (woogalleries != undefined && woogalleries.length > 0) {
+      var gallery_id = 1;
+      for (let i = 0; i < woogalleries.length; i++) {
+        var gallery_images = woogalleries[i].children;
+        for (let j = 0; j < gallery_images.length; j++) {
+          var link = $(gallery_images[j]).find("a");
+          link.attr('data-toggle', 'lightbox');
+          link.attr('data-gallery', 'lightbox-gallery-'+gallery_id);
+        }
+        gallery_id++;
+      }
+    }
+});
+function ieFix(){
+    if (navigator.userAgent.match(/IEMobile\/10\.0/)) {
+      var msViewportStyle = document.createElement('style')
+      msViewportStyle.appendChild(
+        document.createTextNode(
+          '@-ms-viewport{width:auto!important}'
+        )
+      )
+      document.querySelector('head').appendChild(msViewportStyle)
+    }
+}
+})(jQuery);
