@@ -1,0 +1,145 @@
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width:768px){
+
+    body{
+        overflow-x:hidden;
+    }
+
+    /* Header */
+    #transition{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:10px;
+        padding:10px;
+    }
+
+    .Search input{
+        width:95%;
+    }
+
+    /* Navigation */
+    .main{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    #left,#right{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+        width:100%;
+    }
+
+    /* Slider */
+    .slides,
+    .slides img,
+    .s img{
+        width:100%;
+        height:auto;
+    }
+
+    /* Banner */
+    .bar img{
+        width:100%;
+        height:auto;
+    }
+
+    /* Heading */
+    #heading{
+        text-align:center;
+        font-size:24px;
+        margin:15px 0;
+    }
+
+    /* Movies */
+    #movie{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:20px;
+    }
+
+    #m{
+        width:90%;
+        text-align:center;
+    }
+
+    #m img{
+        width:100%;
+        height:auto;
+    }
+
+    #m h1{
+        font-size:20px !important;
+    }
+
+    /* Advertisement Image */
+    #img img{
+        width:100%;
+        height:auto;
+    }
+
+    /* Footer */
+    #con{
+        width:100%;
+        padding:15px;
+        box-sizing:border-box;
+    }
+
+    #top{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        text-align:center;
+        gap:10px;
+    }
+
+    #logo img{
+        width:80px;
+        height:auto;
+    }
+
+    #na{
+        width:100%;
+    }
+
+    #text{
+        width:100%;
+        font-size:13px;
+    }
+
+    #text pre,
+    .b pre{
+        white-space:pre-wrap;
+        word-break:break-word;
+    }
+
+    #bottom{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:10px;
+    }
+
+    #bottom div{
+        width:100%;
+        text-align:center;
+        overflow:hidden;
+    }
+
+    .b{
+        text-align:center;
+    }
+
+    .b p{
+        margin-right:0 !important;
+    }
+
+    img{
+        max-width:100%;
+        height:auto;
+    }
+}
